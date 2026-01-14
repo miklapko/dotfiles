@@ -1,0 +1,162 @@
+[
+
+{
+  "layer": "top",
+  "position": "top",
+  "height": 39,
+  "output": ["DP-1"],
+
+  "modules-left": ["hyprland/workspaces", "custom/separator", "custom/uptime", "custom/separator", "custom/media"],
+  "modules-center": ["clock", "custom/niedziela", "custom/weather"],
+  "modules-right": ["custom/dualsense-battery", "custom/mouse", "custom/separator", "cpu", "custom/cpu-temp", "custom/separator", "memory", "custom/separator", "custom/nvidia", "custom/separator", "disk", "custom/separator", "pulseaudio", "custom/separator", "tray", "custom/separator", "hyprland/language", "custom/separator", "custom/lock", "custom/hibernate", "custom/power"],
+
+  "clock": {
+    "format": "{:%H:%M  %A %d.%m}",
+    "tooltip": false
+  },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "all-outputs": false,
+    "show-special": true,
+    "persistent-workspaces": {
+      "*": [1, 2]
+    },
+    "format-icons": {
+      "1": "󰍹",
+      "2": "󰆡",
+      "gaming": "",
+      "magic": "󰨞",
+      "default": "󰍹"
+    },
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+
+  "cpu": {
+    "format": "   {usage}%"
+  },
+
+  "tray": {
+    "spacing": 6
+  },
+
+  "custom/cpu-temp": {
+    "exec": "sensors | awk '/Tctl/ {print $2}' | sed 's/+//'",
+    "interval": 2,
+    "format": " {}"
+  },
+
+  "memory": {
+    "format": "󰘚  {percentage}%"
+  },
+
+  "custom/nvidia": {
+    "exec": "nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits | awk -F', *' '{printf \"󰢮  %s%%      %s°C\", $1, $2}'",
+    "interval": 2,
+    "return-type": "text"
+  },
+
+  "pulseaudio": {
+    "format": "    {volume}%",
+    "format-muted": "   muted"
+  },
+
+  "disk": {
+    "format": "󰋊  {percentage_used}%",
+    "tooltip-format": "{path}\nUsed: {used}\nFree: {free}\nTotal: {total}"
+  },
+
+  "custom/media": {
+    "exec": "sh -c \"playerctl metadata --format '{{ artist }} - {{ title }}' 2>/dev/null | sed 's/^ - //' | grep -v '^Spotify - Web Player: Music for everyone$' || true\"",
+    "interval": 2,
+    "format": "󰝚  {}",
+    "max-length": 60
+  },
+
+  "custom/dualsense-battery": {
+    "exec": "dualsensectl lightbar 255 255 255 20 2>/dev/null && dualsensectl battery 2>/dev/null | awk '/^[0-9]+/ {print $1\"%\"}'",
+    "interval": 5,
+    "format": "󰊴  {}"
+  },
+
+  "custom/mouse": {
+    "exec": "~/.config/waybar/scripts/mouse.sh",
+    "return-type": "json",
+    "interval": 30,
+    "tooltip": true
+  },
+
+  "custom/uptime": {
+    "exec": "awk '{d=int($1/86400);h=int(($1%86400)/3600);m=int(($1%3600)/60); if(d>0)printf \"%dd \",d; if(h>0)printf \"%dh \",h; printf \"%dm\",m}' /proc/uptime",
+    "interval": 60,
+    "format": "󰔟  {}"
+  },
+
+  "custom/lock": {
+    "format": "",
+    "on-click": "hyprlock",
+    "tooltip": true,
+    "tooltip-format": "Lock"
+  },
+
+  "custom/hibernate": {
+    "format": "",
+    "on-click": "$HOME/scripts/hibernate.sh",
+    "tooltip": true,
+    "tooltip-format": "Hibernate"
+  },
+
+  "custom/power": {
+    "format": "󰐥",
+    "on-click": "sudo poweroff",
+    "tooltip": true,
+    "tooltip-format": "Power off"
+  },
+
+  "custom/niedziela": {
+    "exec": "~/.config/waybar/scripts/niedziela.sh",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 3600
+  },
+
+  "custom/weather": {
+    "exec": "~/.config/waybar/scripts/openmeteo.sh",
+    "interval": 3600
+  },
+
+  "custom/separator": {
+    "format": "|",
+    "interval": "once"
+  },
+
+  "hyprland/language": {
+    "format": "   {short}"
+  }
+},
+
+{
+  "name": "vis",
+  "layer": "top",
+  "position": "top",
+  "height": 0,
+  "output": ["HDMI-A-1"],
+
+  "modules-left": [],
+  "modules-center": ["clock"],
+  "modules-right": [],
+
+  "clock": {
+    "format": "{:%H:%M  %A %d.%m}",
+    "tooltip": false
+  },
+
+  "custom/vis": {
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "format": "{}"
+  }
+}
+
+]

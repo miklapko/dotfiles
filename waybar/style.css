@@ -1,0 +1,87 @@
+window#waybar {
+  background: #151A1E;
+  border-bottom: transparent;
+}
+window#waybar.vis {
+  background: #151A1E;
+  border-bottom: transparent;
+}
+
+#clock,
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#disk,
+#tray,
+#custom-cpu-temp,
+#custom-nvidia,
+#custom-mouse,
+#custom-weather {
+  background: #151A1E;;
+  color: #ffffff;
+  padding: 0px 6px;
+  margin: 4px 4px;
+  border-radius: 0px;
+}
+#workspaces {
+  background: #151A1E;
+  color: #ffffff;
+  padding: 0px 0px;
+  margin: 4px 4px;
+  border-radius: 0px;
+}
+#workspaces button {
+  color: #ffffff;
+  opacity: 1;
+  padding: 0px 6px;
+  margin: 4px 4px;
+  min-height: 20px;
+  border-radius: 0px;
+  border-bottom: 2px solid transparent;
+}
+#workspaces button:hover {
+  background: #000000;
+}
+#workspaces button.active {
+  border-bottom-color: #ffffff;
+}
+#custom-niedziela {
+  padding: 0 6px;
+}
+#custom-niedziela.green {
+  color: #7CFC00;
+}
+#custom-niedziela.red {
+  color: #FF5555;
+}
+#custom-lock,
+#custom-hibernate,
+#custom-power {
+  background: #151A1E;;
+  color: #6a8498;
+  padding: 0px 6px;
+  margin: 4px 4px;
+  border-radius: 0px;
+}
+#language {
+  background: #151A1E;;
+  color: #ffffff;
+  padding: 0px 0px;
+  margin: 4px 4px;
+  border-radius: 0px;
+}
+#custom-separator {
+  background: #151A1E;;
+  color: #6a8498;
+  padding: 0px 2px;
+  margin: 4px 4px;
+  border-radius: 0px;
+}
+#custom-vis {
+  background: transparent;
+  color: #6a8498;
+  padding: 0px 220px;
+  margin: 0px 0px;
+  border-radius: 0px;
+}
